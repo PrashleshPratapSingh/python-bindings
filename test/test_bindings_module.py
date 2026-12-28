@@ -13,6 +13,10 @@ class TestBindings(TestCase):
         participant = precice.Participant("test", "dummy.xml", 0, 1)
         self.assertTrue(True)
 
+    def test_constructor_invalid_name_type(self):
+        with self.assertRaisesRegex(TypeError, "Expected str or bytes, got int"):
+            precice.Participant(1, "dummy.xml", 0, 1)
+
     def test_constructor_custom_mpi_comm(self):
         participant = precice.Participant("test", "dummy.xml", 0, 1, MPI.COMM_WORLD)
         self.assertTrue(True)
