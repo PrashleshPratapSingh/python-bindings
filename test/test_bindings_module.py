@@ -220,6 +220,11 @@ class TestBindings(TestCase):
         n_vertices = participant.get_mesh_vertex_size(fake_mesh_name)
         self.assertTrue(n_fake_vertices == n_vertices)
 
+    def test_write_data_mismatched_list_length(self):
+        participant = precice.Participant("test", "dummy.xml", 0, 1)
+        with self.assertRaisesRegex(AssertionError, "Provided size: 2, expected size: 1"):
+            participant.write_data("FakeMesh", "FakeScalarData", [0, 1], [3])
+
     def test_read_write_block_scalar_data(self):
         participant = precice.Participant("test", "dummy.xml", 0, 1)
         write_data = np.array([3, 7, 8], dtype=np.double)
